@@ -44,7 +44,7 @@ public class UpdateAuctionViewCountJobWriter implements ItemStreamWriter<Auction
             entry.getValue(),
             UUID.fromString(entry.getKey())
         })
-        .sorted(Comparator.comparing(o -> (String) o[1]))
+        .sorted(Comparator.comparing(o -> (UUID) o[1]))
         .toList();
 
     lastAuctionViewedId = items.getItems().get(items.size() - 1).getAuctionViewedId();
