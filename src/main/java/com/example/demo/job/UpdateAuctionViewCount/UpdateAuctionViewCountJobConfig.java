@@ -2,6 +2,7 @@ package com.example.demo.job.UpdateAuctionViewCount;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import lombok.RequiredArgsConstructor;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
@@ -12,6 +13,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import com.example.demo.job.UpdateAuctionViewCount.dto.AuctionViewedRow;
 
 @Configuration
+@EnableScheduling
 @RequiredArgsConstructor
 public class UpdateAuctionViewCountJobConfig {
   private final JobRepository jobRepository;
