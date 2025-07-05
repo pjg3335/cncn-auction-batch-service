@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - BVFH-170-develop
+      - develop
 
 env:
   AWS_REGION: ap-northeast-2
