@@ -29,8 +29,7 @@ public class UpdateAuctionViewCountJobScheduler {
   @Scheduled(cron = "0 */10 * * * *")
   public void runJob() {
     try {
-      System.out.println("[" + job.getName() + "] 시작: " + LocalDateTime.now() + " lastAuctionViewedId: "
-          + batchContext.getLong(BatchContextKey.LAST_AUCTION_VIEWED_ID.name()));
+      System.out.println("[" + job.getName() + "] 시작: " + LocalDateTime.now());
 
       JobParameters params = new JobParametersBuilder()
           .addLong("time", System.currentTimeMillis())
