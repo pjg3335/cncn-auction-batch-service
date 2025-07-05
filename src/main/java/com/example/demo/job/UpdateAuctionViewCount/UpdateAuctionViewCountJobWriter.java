@@ -14,6 +14,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+
 import javax.sql.DataSource;
 
 @Component
@@ -38,7 +40,10 @@ public class UpdateAuctionViewCountJobWriter implements ItemStreamWriter<Auction
     }
 
     List<Object[]> batchParams = viewCountMap.entrySet().stream()
-        .map(entry -> new Object[] { entry.getValue(), entry.getKey() })
+        .map(entry -> new Object[] {
+            entry.getValue(),
+            UUID.fromString(entry.getKey())
+        })
         .sorted(Comparator.comparing(o -> (String) o[1]))
         .toList();
 
